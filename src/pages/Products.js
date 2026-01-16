@@ -222,7 +222,9 @@ const Products = () => {
             {filteredProducts.map(product => (
               <div key={product.id} className="product-item">
                 <div className="product-image">
-                  {product.image ? (
+                  {(product.images && product.images.length > 0) ? (
+                    <img src={product.images[0]} alt={product.name} />
+                  ) : product.image ? (
                     <img src={product.image} alt={product.name} />
                   ) : (
                     <div className="image-placeholder">
@@ -293,14 +295,6 @@ const Products = () => {
                         <ArrowRight size={16} />
                       </button>
                     </div>
-                  </div>
-
-                  <div className="product-stock">
-                    {product.stock > 0 ? (
-                      <span className="in-stock">En stock ({product.stock} disponibles)</span>
-                    ) : (
-                      <span className="out-of-stock">Agotado</span>
-                    )}
                   </div>
                 </div>
               </div>

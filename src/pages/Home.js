@@ -101,7 +101,16 @@ const Home = () => {
           </div>
           
           <div className="hero-image">
-            <img src="/api/placeholder/600/400" alt="Productos artesanales personalizados" />
+            <video 
+              autoPlay 
+              loop 
+              muted 
+              playsInline
+              className="hero-video"
+            >
+              <source src="/video.mp4" type="video/mp4" />
+              Tu navegador no soporta videos HTML5.
+            </video>
           </div>
         </div>
       </section>

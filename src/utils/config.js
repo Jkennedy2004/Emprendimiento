@@ -44,7 +44,7 @@ export const storeConfig = {
   
   // Políticas
   policies: {
-    shipping: "Envío gratis en pedidos mayores a $50",
+    shipping: "Coordinamos el envío según tu ubicación",
     returns: "30 días para devoluciones",
     customization: "Productos personalizados listos en 5-7 días hábiles"
   }

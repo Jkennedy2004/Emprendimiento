@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Instagram, Facebook, Twitter, Phone, Heart } from 'lucide-react';
+import { Instagram, Phone, Heart, Video } from 'lucide-react';
 import { whatsappConfig } from '../../utils/whatsapp';
 import { storeConfig } from '../../utils/config';
 import './Footer.css';
@@ -33,15 +33,24 @@ const Footer = () => {
                 cuidamos cada detalle para que tus ideas se vuelvan realidad.
               </p>
               <div className="social-links">
-                <button type="button" className="social-link" aria-label="Instagram">
+                <a 
+                  href={`https://www.instagram.com/${storeConfig.social.instagram.replace('@', '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link" 
+                  aria-label="Instagram"
+                >
                   <Instagram size={20} />
-                </button>
-                <button type="button" className="social-link" aria-label="Facebook">
-                  <Facebook size={20} />
-                </button>
-                <button type="button" className="social-link" aria-label="Twitter">
-                  <Twitter size={20} />
-                </button>
+                </a>
+                <a 
+                  href={`https://www.tiktok.com/@${storeConfig.social.tiktok.replace('@', '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link" 
+                  aria-label="TikTok"
+                >
+                  <Video size={20} />
+                </a>
               </div>
             </div>
 

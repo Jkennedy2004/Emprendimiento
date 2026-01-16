@@ -7,7 +7,7 @@ import {
   Star, 
   Package, 
   Truck, 
-  ShieldCheck, 
+  Sparkles, 
   MessageCircle,
   ArrowRight,
   Plus,
@@ -73,7 +73,7 @@ const ProductDetail = () => {
   // Manejar cantidad
   const updateQuantity = (change) => {
     const newQuantity = quantity + change;
-    if (newQuantity >= 1 && newQuantity <= (product?.stock || 0)) {
+    if (newQuantity >= 1) {
       setQuantity(newQuantity);
     }
   };
@@ -127,8 +127,10 @@ const ProductDetail = () => {
     );
   }
 
-  // Simular múltiples imágenes (normalmente vendrían del backend)
-  const productImages = product.image ? [product.image] : [];
+  // Obtener imágenes del producto (soporta tanto images[] como image)
+  const productImages = product.images && product.images.length > 0 
+    ? product.images 
+    : (product.image ? [product.image] : []);
 
   return (
     <div className="product-detail-page">
@@ -227,42 +229,25 @@ const ProductDetail = () => {
               </div>
             )}
 
-            {/* Stock y cantidad */}
+            {/* Cantidad */}
             <div className="stock-section">
-              <div className="stock-info">
-                {product.stock > 0 ? (
-                  <>
-                    <Package size={16} />
-                    <span className="in-stock">{product.stock} disponibles</span>
-                  </>
-                ) : (
-                  <>
-                    <Package size={16} />
-                    <span className="out-of-stock">Agotado</span>
-                  </>
-                )}
-              </div>
-
-              {product.stock > 0 && (
-                <div className="quantity-selector">
-                  <span>Cantidad:</span>
-                  <div className="quantity-controls">
-                    <button 
-                      onClick={() => updateQuantity(-1)}
-                      disabled={quantity <= 1}
-                    >
-                      <Minus size={16} />
-                    </button>
-                    <span className="quantity-value">{quantity}</span>
-                    <button 
-                      onClick={() => updateQuantity(1)}
-                      disabled={quantity >= product.stock}
-                    >
-                      <Plus size={16} />
-                    </button>
-                  </div>
+              <div className="quantity-selector">
+                <span>Cantidad:</span>
+                <div className="quantity-controls">
+                  <button 
+                    onClick={() => updateQuantity(-1)}
+                    disabled={quantity <= 1}
+                  >
+                    <Minus size={16} />
+                  </button>
+                  <span className="quantity-value">{quantity}</span>
+                  <button 
+                    onClick={() => updateQuantity(1)}
+                  >
+                    <Plus size={16} />
+                  </button>
                 </div>
-              )}
+              </div>
             </div>
 
             {/* Formulario de personalización */}
@@ -307,16 +292,16 @@ const ProductDetail = () => {
               <div className="feature">
                 <Truck size={20} />
                 <div>
-                  <strong>Envío gratis</strong>
-                  <p>En pedidos mayores a $50</p>
+                  <strong>Servicio de entrega</strong>
+                  <p>Coordinamos el envío según tu ubicación</p>
                 </div>
               </div>
               
               <div className="feature">
-                <ShieldCheck size={20} />
+                <Sparkles size={20} />
                 <div>
-                  <strong>Garantía de calidad</strong>
-                  <p>30 días de garantía</p>
+                  <strong>Hecho con amor</strong>
+                  <p>Cada detalle cuidadosamente elaborado</p>
                 </div>
               </div>
               

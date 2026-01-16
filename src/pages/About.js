@@ -1,10 +1,28 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Heart, Award, Leaf, Brush, Sparkles, ThumbsUp, Truck, MessageCircle } from 'lucide-react';
 import { whatsappConfig } from '../utils/whatsapp';
 import { storeConfig } from '../utils/config';
 import './About.css';
 
 const About = () => {
+  const [currentImage, setCurrentImage] = useState(0);
+  
+  // Array de imágenes para el carrusel
+  const images = [
+    '/gallery1.jpg',
+    '/gallery2.jpg',
+    '/gallery3.jpg',
+    '/gallery4.jpg'
+  ];
+
+  // Cambiar imagen automáticamente cada 3 segundos
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % images.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [images.length]);
+
   const openWhatsApp = (message) => {
     const url = whatsappConfig.generateWhatsAppURL(message);
     window.open(url, '_blank');
@@ -29,7 +47,18 @@ const About = () => {
               </p>
             </div>
             <div className="about-image">
-              <img src="/api/placeholder/800/500" alt="Taller y productos personalizados" />
+              <div className="image-carousel">
+                <img src={images[currentImage]} alt="Taller y productos personalizados" />
+                <div className="carousel-indicators">
+                  {images.map((_, index) => (
+                    <button
+                      key={index}
+                      className={`indicator ${index === currentImage ? 'active' : ''}`}
+                      onClick={() => setCurrentImage(index)}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -91,16 +120,16 @@ const About = () => {
           <h2>Materiales que amamos</h2>
           <div className="materials-grid mt-4">
             <div className="material-card">
-              <h3>Resinas y acrílicos</h3>
-              <p>Colores brillantes, transparencia y formas delicadas para piezas con presencia.</p>
+              <h3>Acrílicos</h3>
+              <p>Diseños únicos y variados, colores vibrantes y acabados profesionales listos para personalizar.</p>
             </div>
             <div className="material-card">
-              <h3>Vinilos y papelería fina</h3>
-              <p>Detalles personalizados, tipografías lindas y combinaciones que enamoran.</p>
+              <h3>Cajas y empaques personalizados</h3>
+              <p>Detalles hechos a mano con dedicación, perfectos para presentar tus regalos de manera especial.</p>
             </div>
             <div className="material-card">
-              <h3>Flores preservadas</h3>
-              <p>Texturas naturales y tonos suaves para un toque romántico y único.</p>
+              <h3>Flores eternas de listón</h3>
+              <p>Ramos delicados hechos a mano que duran para siempre, perfectos para regalar momentos especiales.</p>
             </div>
           </div>
         </div>
@@ -122,7 +151,7 @@ const About = () => {
       <div className="container" style={{ marginTop: '2rem' }}>
         <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <ThumbsUp size={18} />
-          <span>Más de 100 piezas entregadas con comentarios hermosos de nuestros clientes.</span>
+          <span>Productos únicos hechos con amor y dedicación para cada cliente especial ✨</span>
         </div>
       </div>
     </div>

@@ -25,7 +25,7 @@ const Admin = () => {
     name: '',
     description: '',
     price: '',
-    image: '',
+    images: [],
     category: ADMIN_CONFIG.product.categories[0] || 'Llaveros',
     featured: false,
     tags: ''
@@ -81,7 +81,7 @@ const Admin = () => {
       name: '',
       description: '',
       price: '',
-      image: '',
+      images: [],
       featured: false,
       tags: ''
     });
@@ -94,7 +94,8 @@ const Admin = () => {
     setProductForm({
       ...product,
       category: product.category || (ADMIN_CONFIG.product.categories[0] || 'Llaveros'),
-      tags: product.tags ? product.tags.join(', ') : ''
+      tags: product.tags ? product.tags.join(', ') : '',
+      images: product.images || (product.image ? [product.image] : [])
     });
     setEditingProduct(product);
     setShowProductForm(true);
@@ -153,7 +154,9 @@ const Admin = () => {
               {products.map(product => (
                 <div key={product.id} className="product-card">
                   <div className="product-image">
-                    {product.image ? (
+                    {(product.images && product.images.length > 0) ? (
+                      <img src={product.images[0]} alt={product.name} />
+                    ) : product.image ? (
                       <img src={product.image} alt={product.name} />
                     ) : (
                       <div className="image-placeholder">
@@ -215,7 +218,7 @@ const Admin = () => {
                   setEditingProduct(null);
                   setProductForm({
                     name: '', description: '', price: '', 
-                    image: '', featured: false, tags: ''
+                    images: [], featured: false, tags: ''
                   });
                 }}
               >
@@ -274,10 +277,28 @@ const Admin = () => {
               </div>
 
               <div className="form-group">
-                <label>Imagen del producto</label>
+                <label>Imágenes del producto</label>
+                <div className="images-grid">
+                  {productForm.images.map((img, index) => (
+                    <div key={index} className="image-preview-item">
+                      <img src={img} alt={`Producto ${index + 1}`} />
+                      <button
+                        type="button"
+                        className="remove-img-btn"
+                        onClick={() => {
+                          const newImages = productForm.images.filter((_, i) => i !== index);
+                          setProductForm({...productForm, images: newImages});
+                        }}
+                      >
+                        <X size={16} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
                 <ImageUploader
-                  onImageUploaded={(imageUrl) => setProductForm({...productForm, image: imageUrl})}
-                  currentImageUrl={productForm.image}
+                  onImageUploaded={(imageUrl) => setProductForm({...productForm, images: [...productForm.images, imageUrl]})}
+                  currentImageUrl=""
+                  placeholder="Agregar imagen"
                 />
               </div>
 
